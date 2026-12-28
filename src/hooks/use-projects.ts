@@ -54,7 +54,10 @@ export function useProjects(
   const client = useMusicClient(ctx.networkClient, ctx.baseUrl);
   const { pollWhileGenerating = false } = options;
   return useQuery({
-    queryKey: musicQueryKeys.projects.list(query),
+    queryKey: musicQueryKeys.projects.list(query, {
+      userId: ctx.userId ?? null,
+      workspaceId: ctx.workspaceId ?? null,
+    }),
     queryFn: async () => client.listProjects(await requireHookToken(ctx), query),
     enabled: hookAuthEnabled(ctx),
     staleTime: PROJECT_LIST_STALE_MS,
@@ -103,7 +106,7 @@ export function useUpdateProject(ctx: MusicHookContext) {
           return score ? { ...saved, score } : previous;
         }
       );
-      void queryClient.invalidateQueries({ queryKey: musicQueryKeys.projects.list() });
+      void queryClient.invalidateQueries({ queryKey: musicQueryKeys.projects.lists });
     },
   });
 }

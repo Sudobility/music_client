@@ -8,7 +8,11 @@ export const musicQueryKeys = {
   all: ['music'] as const,
   projects: {
     all: ['music', 'projects'] as const,
-    list: (query?: ProjectListQuery) => ['music', 'projects', 'list', query ?? {}] as const,
+    lists: ['music', 'projects', 'list'] as const,
+    list: (query?: ProjectListQuery, scope?: { userId: string | null; workspaceId: string | null }) =>
+      scope
+        ? (['music', 'projects', 'list', query ?? {}, scope] as const)
+        : (['music', 'projects', 'list', query ?? {}] as const),
     detail: (id: string) => ['music', 'projects', 'detail', id] as const,
   },
   presets: {

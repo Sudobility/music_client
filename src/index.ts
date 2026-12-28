@@ -2,6 +2,7 @@
  * @sudobility/music_client — typed gateway + React Query hooks for music_api.
  */
 export { MusicClient } from './network/music-client';
+export { workspaceHeaders, workspaceNetwork } from './network/workspace-network';
 export type {
   NativeUploadFile,
   UploadableFile,
@@ -30,6 +31,7 @@ export type {
   CreateGeneratedProjectOptions,
   GeneratedProjectClient,
 } from './projects/create-generated-project';
+export { transcribeVoiceRecording } from './projects/transcribe-voice-recording';
 export { musicQueryKeys } from './hooks/query-keys';
 export {
   ALWAYS_FOREGROUND,

@@ -32,6 +32,8 @@ export type MusicHookContext = {
    * runs, and fails with a 401-shaped `ApiError` if there is no token.
    */
   userId?: string | null;
+  /** Workspace selected by the transport for workspace-scoped routes. */
+  workspaceId?: string | null;
   /**
    * @deprecated A token captured when the context was built. Use `getToken`.
    * Still honoured when `getToken` is absent, so existing callers compile and
